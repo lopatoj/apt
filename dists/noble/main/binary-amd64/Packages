@@ -1,0 +1,15 @@
+Package: ros-jazzy-microcdr-vendor
+Version: 2.0.2-0noble
+Architecture: amd64
+Maintainer: "Justin Lopato" <justin@lopa.to>
+Installed-Size: 40
+Homepage: https://github.com/eProsima/Micro-CDR
+Priority: optional
+Section: misc
+Filename: pool/main/r/ros-jazzy-microcdr-vendor/ros-jazzy-microcdr-vendor_2.0.2-0noble_amd64.deb
+Size: 4872
+SHA256: 859b28455704ef7aeb659cf728559b1b3397a3139a1b2ab499ede307ae7181d8
+SHA1: fd47570eddea16b087d26633c632ed219221e01d
+MD5sum: 4d57e8e0216d1597b1de9b5079e0cef2
+Description: Wrapper around Micro-CDR.
+

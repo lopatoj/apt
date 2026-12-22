@@ -1,0 +1,15 @@
+Origin: Justin
+Label: Justin ROS packages
+Codename: noble
+Architectures: amd64 arm64 source
+Components: main
+Description: Personal ROS 2 Jazzy packages
+SignWith: EA40B7E574640BB5
+
+Origin: Justin
+Label: Justin ROS packages
+Codename: resolute
+Architectures: amd64 arm64 source
+Components: main
+Description: Personal ROS 2 Lyrical packages
+SignWith: EA40B7E574640BB5

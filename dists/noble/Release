@@ -1,0 +1,37 @@
+Origin: Justin
+Label: Justin ROS packages
+Codename: noble
+Date: Tue, 22 Dec 2026 20:52:03 UTC
+Architectures: amd64 arm64
+Components: main
+Description: Personal ROS 2 Jazzy packages
+MD5Sum:
+ 23171160bb31c7c170506cbf72e1b6b0 531 main/binary-amd64/Packages
+ 297cc5b76a2abf56ea3f3ce7430ac723 378 main/binary-amd64/Packages.gz
+ 71cc243032632cabcdb3638a94592700 121 main/binary-amd64/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/binary-arm64/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/binary-arm64/Packages.gz
+ adf07549111cb345110471b103a5a6d0 121 main/binary-arm64/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/source/Sources
+ 7029066c27ac6f5ef18d660d5741979a 20 main/source/Sources.gz
+ 810808edf1cfd12684983bbe9f31007c 122 main/source/Release
+SHA1:
+ 2a6fd87b0dcf0094c1c395051fd43f4755cec1f8 531 main/binary-amd64/Packages
+ f2ac0fda5a16bb3f204221a38b8baa59d416b9e6 378 main/binary-amd64/Packages.gz
+ 28bcdf7e3d1441adc2e87fd3143fd5fce5aa7462 121 main/binary-amd64/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-arm64/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-arm64/Packages.gz
+ 2eb96933e347cd8aeec06ce2649155961f36ba9f 121 main/binary-arm64/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/source/Sources
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/source/Sources.gz
+ 9abbc61d434f18a53647ec3e71aa522aef9f4a20 122 main/source/Release
+SHA256:
+ faf6155201b6d2c681368b79154861478a6b6369d515b0bb3c50c8720d5e05b9 531 main/binary-amd64/Packages
+ eb7d102b3c24a741fd460373b3e5f8fb285f62d6c885a7ec6fc389ee3baeca58 378 main/binary-amd64/Packages.gz
+ f461fc3b79ce683fb5129a698286980281b6a5483aad25c0be265c621df017f8 121 main/binary-amd64/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-arm64/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-arm64/Packages.gz
+ 56553f0c8c7f7aa4aeb29f1965311c0f6e93254a23428c3a903c563f7f98cd4d 121 main/binary-arm64/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/source/Sources
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/source/Sources.gz
+ a2cf70d025800bb943d7aaa89d8046f010c84418e34bb5045b2be0cd6de40a94 122 main/source/Release
