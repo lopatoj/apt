@@ -1,0 +1,84 @@
+name: Publish apt repo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [package-released]   # sent by a package repo's release workflow
+
+permissions:
+  contents: write   # to record a released tag in packages.yaml
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-apt
+  cancel-in-progress: false
+
+env:
+  BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record released tag
+        if: github.event_name == 'repository_dispatch'
+        env:
+          REPO: ${{ github.event.client_payload.repo }}
+          TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          ./scripts/set-package.sh "$REPO" "$TAG" packages.yaml "${{ github.repository_owner }}"
+          if ! git diff --quiet packages.yaml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Publish $REPO $TAG"
+            git push
+          fi
+
+      - name: Install reprepro
+        run: sudo apt-get update && sudo apt-get install -y reprepro
+
+      - name: Import signing key
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
+
+      - name: Download .debs from releases
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || github.token }}
+        run: ./scripts/fetch-debs.sh packages.yaml incoming
+
+      - name: Build repository
+        run: ./scripts/build-repo.sh incoming site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [jazzy, lyrical]
+    container: ros:${{ matrix.distro }}-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/smoke-test.sh
+        env:
+          REPO_URL: https://apt.lopa.to

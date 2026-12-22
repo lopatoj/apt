@@ -1,0 +1,6 @@
+# rosdep keys for packages in apt.lopa.to.
+# Users: echo "yaml https://apt.lopa.to/rosdep/local.yaml" | sudo tee /etc/ros/rosdep/sources.list.d/50-lopato.list && rosdep update
+microcdr_vendor:
+  ubuntu:
+    noble: [ros-jazzy-microcdr-vendor]
+    resolute: [ros-lyrical-microcdr-vendor]
