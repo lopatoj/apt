@@ -59,6 +59,10 @@ jobs:
           rosdep update --rosdistro "$ROS_DISTRO"
           rosdep install --from-paths src --ignore-src -y --rosdistro "$ROS_DISTRO"
 
+          # Packaging builds skip tests: bloom's rules pass -DBUILD_TESTING=OFF under nocheck,
+          # so test-only deps (e.g. unity) aren't needed here. Run tests in a separate CI job.
+          export DEB_BUILD_OPTIONS=nocheck
+
           # Build in dependency order; install each so the next can build against it
           mkdir -p out
           for pkg in $(colcon list --base-paths src --topological-order --paths-only); do
