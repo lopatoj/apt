@@ -4,3 +4,5 @@
 packages:
   - repo: lopatoj/microcdr_vendor
     tag: 2.0.2
+  - repo: lopatoj/inja_vendor
+    tag: 3.5.0
