@@ -45,7 +45,21 @@ jobs:
       - name: Import signing key
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
-        run: printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}   # optional
+        run: |
+          printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
+          if [ -n "$APT_SIGNING_PASSPHRASE" ]; then
+            mkdir -p ~/.gnupg && echo allow-preset-passphrase >> ~/.gnupg/gpg-agent.conf
+            gpgconf --kill gpg-agent
+            for grip in $(gpg --with-colons --with-keygrip -K | awk -F: '/^grp/ {print $10}'); do
+              /usr/lib/gnupg/gpg-preset-passphrase --preset -P "$APT_SIGNING_PASSPHRASE" "$grip" || true
+            done
+          fi
+          # Fail early with a clear message if the key can't sign non-interactively
+          echo test | gpg --batch --pinentry-mode error --clearsign >/dev/null || {
+            echo "::error::APT_SIGNING_KEY needs a passphrase: re-export it without one, or set the APT_SIGNING_PASSPHRASE secret"
+            exit 1
+          }
 
       - name: Download .debs from releases
         env:
