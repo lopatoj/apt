@@ -1,4 +1,6 @@
 # Everything published at https://apt.lopa.to.
 # Each entry is a GitHub repo whose release (tag) has the built .debs attached.
 # A package repo's release workflow adds/updates its entry automatically via dispatch.
-packages: []
+packages:
+  - repo: lopatoj/microcdr_vendor
+    tag: 2.0.2
