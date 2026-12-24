@@ -6,3 +6,5 @@ packages:
     tag: 2.0.2
   - repo: lopatoj/inja_vendor
     tag: 3.5.0
+  - repo: lopatoj/picotool_vendor
+    tag: 2.3.1
